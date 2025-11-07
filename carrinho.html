@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Carrinho</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body class="corpo-carrinho">
+    
+
+<header>
+    <div class="menu-barra">""
+       <h2>🛒 Meu Carrinho de Compras</h2>
+       <a class="link-vitrine" href="index.html">🏠 Voltar para a Vitrine</a>
+    </div>
+    </header>
+    <main class="conteudo-principal">
+    <div id="itens-carrinho">
+        </div>
+    <div id="total-compra">
+    </div>
+    <div id="acoes-carrinho">
+        
+        <button class="btn-esvaziar" onclick="esvaziarCarrinho()">Esvaziar Carrinho</button>
+    </div>
+</main>
+ <footer class="rodape">
+        <p>© 2020 Padaria Sonhos. Todos os direitos reservados.</p>
+        <p>Fale conosco pelo telefone (XX)XXXX-XXXX</p> 
+    </footer>
+    <script>
+        // Carrega as funções de gerenciamento de carrinho
+        // Para um setup simples, você pode incluir o main.js novamente, mas
+        // para evitar recarregar a vitrine, faremos as funções básicas aqui.
+
+        /**
+         * Carrega os itens do carrinho armazenados no localStorage.
+         * @returns {Array} Lista de produtos no carrinho.
+         */
+        function carregarCarrinho() {
+            const carrinhoJSON = localStorage.getItem('carrinho');
+            return carrinhoJSON ? JSON.parse(carrinhoJSON) : [];
+        }
+
+        /**
+         * Renderiza a lista de itens no carrinho e o total.
+         */
+        function renderizarCarrinho() {
+            const itensCarrinhoDiv = document.getElementById('itens-carrinho');
+            const totalCompraDiv = document.getElementById('total-compra');
+            const carrinho = carregarCarrinho();
+            
+            itensCarrinhoDiv.innerHTML = '';
+            let totalGeral = 0;
+
+            if (carrinho.length === 0) {
+                itensCarrinhoDiv.innerHTML = '<p>Seu carrinho está vazio. Adicione alguns produtos na <a href="index.html">vitrine</a>!</p>';
+                totalCompraDiv.innerHTML = 'Total da Compra: <strong>R$ 0,00</strong>';
+                return;
+            }
+
+            carrinho.forEach(item => {
+                const totalItem = item.preco * item.quantidade;
+                totalGeral += totalItem;
+
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'item-carrinho';
+                
+                itemDiv.innerHTML = `
+                    <div class="item-detalhes">
+                        (${item.quantidade}) <strong>${item.descricao}</strong>
+                        <br>
+                        <small>código: ${item.id} | Preço Unitário: R$ ${item.preco.toFixed(2).replace('.', ',')}</small>
+                    </div>
+                    <div class="item-preco">
+                        R$ ${totalItem.toFixed(2).replace('.', ',')}
+                    </div>
+                `;
+                
+                itensCarrinhoDiv.appendChild(itemDiv);
+            });
+
+            totalCompraDiv.innerHTML = `Total da Compra: <strong>R$ ${totalGeral.toFixed(2).replace('.', ',')}</strong>`;
+        }
+        // NOVO: Função para esvaziar o carrinho
+        function esvaziarCarrinho() {
+            if (confirm("Tem certeza que deseja remover TODOS os itens do carrinho?")) {
+                // Remove o item 'carrinho' inteiro do localStorage
+                localStorage.removeItem('carrinho');
+                // Chama a função de renderização para atualizar a interface (mostrar carrinho vazio)
+                renderizarCarrinho();
+                window.alert("O carrinho foi esvaziado com sucesso!");
+            }
+        }
+
+        // --- Inicialização do Carrinho ---
+        document.addEventListener('DOMContentLoaded', renderizarCarrinho);
+    </script>
+    
+</body>
+</html>

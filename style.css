@@ -1,0 +1,299 @@
+/* --- Estilos Gerais --- */
+body {
+    display: flexbox;
+    box-sizing: border-box;
+    justify-content:center;
+    align-items:center;
+    font-family: sans-serif;
+    margin: 20px;
+    /* 🌟 Propriedade principal 🌟 */
+    background: radial-gradient(circle at center, white, green);
+    color: #333;
+}
+.header{
+        grid-area: header;
+        grid-column: 2; 
+        background-color:blue ;
+        padding:10px;
+        color:yellow;
+        position: sticky;
+        border-bottom: 2px solid #007bff;
+        padding-bottom: 0;
+        display:flex;
+}
+#link-barra{
+        flex-wrap:wrap;
+        height: 2.5rem;
+        background-color: #27ae60;
+        list-style-type: none;
+        margin: 1rem;
+        margin-bottom: 1rem;
+        padding: 1rem 1rem 0 0;
+        overflow: hidden;
+    }
+.menu-barra ul{
+    margin-top:3rem;
+    margin: 5px;
+    padding: 1rem;
+    display:flex;
+    justify-content: space-evenly;
+}
+#link-barra ul li{
+        padding: 10px 10px;
+        background-color: #27ae60;
+        margin-right: 20px;
+        margin-top:15px;
+        display: block;
+        list-style:none;
+    }
+#link-barra li a {
+        padding: 10px 15px;
+        background-color:  #27ae60;
+        border: none;
+        border-radius: 5px;
+        margin-right: 20px;
+    }
+#link-barra a{
+        font-weight: bold;
+    }
+
+
+body {
+    /* 1. Define o body como um contêiner Grid */
+    display: grid; 
+    grid-area: main;
+
+    /* Define duas colunas:
+       - 1fr: Ocupa 1 fração (será o conteúdo principal, flexível)
+       - 250px: Ocupa 250 pixels (será o menu, fixo)
+       Isso coloca o Conteúdo à esquerda e o Menu à direita.
+    */
+    grid-template-columns: 1fr 250px; 
+    grid-template-areas: 
+        "header header"
+        "main   aside"
+        "footer footer";
+
+    /* Opcional: Define a altura mínima para ocupar toda a tela (viewport) */
+    min-height: 100vh;
+
+    /* Estilo básico para visualização */
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+.conteudo-principal {
+    /* Ocupa a primeira coluna */
+    grid-column: 1; 
+    padding: 20px;
+    background-color: #f4f4f4;
+}
+.corpo-carrinho {
+    grid-column:1/2;
+    background-color: #f9f9f9;
+    padding: 20px;
+} 
+.menu-lateral {
+    /* Ocupa a segunda coluna */
+    grid-column: 2; 
+    padding: 20px;
+    background-color: #333;
+    color: white;
+}
+.content{
+        grid-area:content;
+    }
+.rodape{
+    display: block;
+    margin-left: 30px;
+    color: white;
+
+    background-color: #27ae60;
+    grid-area: footer;
+    }
+.container{
+        justify-items: center;  
+    }
+h1,h2,h3 {
+    color: #e10c0c;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 10px;
+}
+
+a {max-height: 20px;
+    padding:5px;
+    text-decoration: none;
+    color:white;
+    background-color:  #27ae60;
+    cursor:pointer zoom-out;
+    font-size: 1em;
+}
+
+a:hover {
+    color:  #167116;
+    text-decoration: underline;
+}
+
+/* --- Estilos da Vitrine (index.html) --- */
+
+
+.link-carrinho, .btn-esvaziar, .link-vitrine {
+     background-color: #e74c3c; /* Vermelho */
+     color: white;
+     gap:20px;
+     padding: 10px 15px;
+     border: none;
+     cursor: pointer;
+     border-radius: 5px;
+     font-weight: bold;
+     margin-top: 20px;
+     margin-left: auto;
+     display: inline-block;
+}
+.link-carrinho, .btn-esvaziar, .link-vitrine:hover {
+            background-color: #c0392b;
+        }
+
+.picture img{
+    max-width: 100%;
+}
+
+.produto-img {
+    /* Define uma largura máxima para que a imagem não seja muito grande */
+    max-width: 100%; 
+    /* Garante que a imagem se ajuste dentro do container (div.produto) */
+    width: 100%; 
+    /* Mantém a proporção da imagem (Altura automática) */
+    height: 15px; 
+    /* Adiciona um pequeno espaçamento abaixo da imagem */
+    margin-bottom: 10px;
+    /* Suaviza os cantos da imagem */
+    border-radius: 5px;
+    /* Garante que a imagem se comporte como um bloco para alinhamento e margens */
+    display: block; 
+    flex-direction: row;
+    border-color: #e74c3c;
+    background-color: #f1c40f;
+    border-style: auto; 
+}
+.produto {
+    align:center;
+    display:inline-block;
+    width:200px;
+    height: 450px;
+    background-color: rgb(220, 255, 224);
+    align: center;
+    border: 10px solid #c30606;
+    border-radius:8px;
+    padding: 5px 5px;
+    margin: 5px 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.produto h3 {
+    margin-top: 0;
+    align:center;
+    color: #2980b9;
+}
+
+.produto p {
+    align:center;
+    margin: 5px 5px;
+    padding: 5px 5px;
+}
+
+.btn-carrinho {
+    margin-top: 5px;
+    background-color: #2ecc71; /* Verde esmeralda */
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+    font-weight: bold;
+}
+
+.btn-carrinho:hover {
+    background-color: #27ae60;
+}
+
+
+/* --- Estilos do Carrinho (carrinho.html) --- */
+
+.item-carrinho {
+    background-color: #fff;
+    border-bottom: 1px dashed #ccc;
+    padding: 15px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.item-carrinho:last-child {
+    border-bottom: none;
+}
+
+.item-detalhes {
+    flex-grow: 1;
+}
+
+.item-preco {
+    font-weight: bold;
+    margin-left: 20px;
+    font-size: 1.1em;
+    color: #e74c3c; /* Vermelho mais forte */
+}
+
+#total-compra {
+    margin-top: 25px;
+    padding: 20px;
+    background-color: #3498db; /* Azul */
+    color: white;
+    border-radius: 8px;
+    font-size: 1.4em;
+    text-align: right;
+    font-weight: bold;
+}
+
+#total-compra strong {
+    color: #f1c40f; /* Amarelo */
+    margin-left: 10px;
+}
+
+
+#acoes-carrinho {
+            display: flex;
+            justify-content: flex-end; /* Alinha o botão à direita */
+            padding-top: 10px;
+        }
+
+        /* ==================================== */
+/* 💻 @media para TABLETS (a partir de 768px) */
+/* ==================================== */
+@media (min-width: 768px) {
+    main {
+        padding: 20px;
+    }
+
+    img {
+        /* No tablet, limitamos a largura para que a imagem não ocupe toda a tela */
+        width: 100%;
+        /* Centraliza a imagem no meio da tela */
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+        max-height: 60vh;
+    }
+}
+
+/* ==================================== */
+/* 🖥️ @media para COMPUTADORES (a partir de 1024px) */
+/* ==================================== */
+@media (min-width: 1024px) {
+    img {
+        /* No desktop, a largura fica ainda mais restrita */
+        width: 100%;
+        max-width: 900px; /* Um limite máximo para telas muito grandes */
+        max-height: 70vh;
+    }
+}
